@@ -121,6 +121,7 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = 'satduel.wsgi.application'
+FRIEND_DUELS_ENABLED = os.getenv('FRIEND_DUELS_ENABLED', '').lower() == 'true'
 
 # Database
 # https://docs.djangoproject.com/en/5.0/ref/settings/#databases

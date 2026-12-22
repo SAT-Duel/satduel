@@ -5,8 +5,11 @@ from api.views import onlineuser_views, auth_views, practice_views, billing_view
 from api.views import marketing_views
 from api.views import messaging_views
 from api.views import party_views
+from api import friend_duels
 
 urlpatterns = [
+    path('friend-duels/', friend_duels.friend_duels, name='friend_duels'),
+    path('friend-duels/<uuid:code>/', friend_duels.play_friend_duel, name='play_friend_duel'),
     path('questions/', views.get_random_questions, name='get_random_questions'),
     path('get_question/<int:question_id>', views.get_question, name='get_question'),
     path('check_answer/', views.check_answer, name='check_answer'),

@@ -1216,6 +1216,19 @@ def party_lives_cap(last_standing, num_questions):
     return max(1, math.ceil(math.sqrt(max(1, num_questions))))
 
 
+class FriendDuel(models.Model):
+    code = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    host = models.ForeignKey(User, on_delete=models.CASCADE, related_name='friend_duels')
+    created_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField()
+    subject = models.CharField(max_length=32)
+    difficulty = models.CharField(max_length=8)
+    questions = models.JSONField()
+    host_answers = models.JSONField(default=list)
+    guest_answers = models.JSONField(default=list)
+    guest_digest = models.CharField(max_length=64, blank=True)
+
+
 class PartyRoom(models.Model):
     """A live Kahoot-style quiz room.
 
